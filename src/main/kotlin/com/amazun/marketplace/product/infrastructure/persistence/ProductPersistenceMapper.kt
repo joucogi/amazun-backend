@@ -13,7 +13,7 @@ import com.amazun.marketplace.product.domain.model.Stock
 object ProductPersistenceMapper {
 
 	fun toDomain(entity: ProductJpaEntity): Product = Product.reconstitute(
-		id = ProductId(requireNotNull(entity.id) { "Persisted entity must have an id" }),
+		id = ProductId(entity.id),
 		name = ProductName(entity.name),
 		description = ProductDescription(entity.description),
 		price = Money(entity.price),
@@ -22,11 +22,11 @@ object ProductPersistenceMapper {
 	)
 
 	fun toJpaEntity(product: Product): ProductJpaEntity = ProductJpaEntity(
+		id = product.id.value,
 		name = product.name.value,
 		description = product.description.value,
 		price = product.price.amount,
 		stock = product.stock.units,
-		id = product.id?.value,
 		createdAt = product.createdAt,
 	)
 }

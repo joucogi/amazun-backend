@@ -10,7 +10,7 @@ import java.time.Instant
  * invariants hold for the entire lifetime of the instance.
  */
 class Product private constructor(
-	val id: ProductId?,
+	val id: ProductId,
 	name: ProductName,
 	description: ProductDescription,
 	price: Money,
@@ -25,8 +25,6 @@ class Product private constructor(
 		private set
 	var stock: Stock = stock
 		private set
-
-	val isPersisted: Boolean get() = id != null
 
 	fun rename(newName: ProductName) {
 		this.name = newName
@@ -49,15 +47,16 @@ class Product private constructor(
 	}
 
 	companion object {
-		/** Creates a brand-new, not-yet-persisted product. */
+		/** Creates a brand-new product with a freshly minted identity. */
 		fun create(
 			name: ProductName,
 			description: ProductDescription,
 			price: Money,
 			stock: Stock,
+			id: ProductId = ProductId.newId(),
 			createdAt: Instant = Instant.now(),
 		): Product = Product(
-			id = null,
+			id = id,
 			name = name,
 			description = description,
 			price = price,

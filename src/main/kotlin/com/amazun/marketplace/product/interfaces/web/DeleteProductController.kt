@@ -2,6 +2,7 @@ package com.amazun.marketplace.product.interfaces.web
 
 import com.amazun.marketplace.product.application.service.DeleteProductService
 import com.amazun.marketplace.product.domain.model.ProductId
+import java.util.UUID
 import org.springframework.http.HttpStatus
 import org.springframework.web.bind.annotation.DeleteMapping
 import org.springframework.web.bind.annotation.PathVariable
@@ -20,5 +21,5 @@ class DeleteProductController(
 
 	@DeleteMapping("/{id}")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
-	fun delete(@PathVariable id: Long) = deleteProductService.deleteById(ProductId(id))
+	fun delete(@PathVariable id: UUID) = deleteProductService.deleteById(ProductId(id))
 }
