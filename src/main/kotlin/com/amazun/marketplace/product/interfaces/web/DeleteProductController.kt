@@ -1,6 +1,6 @@
 package com.amazun.marketplace.product.interfaces.web
 
-import com.amazun.marketplace.product.application.port.inbound.DeleteProductUseCase
+import com.amazun.marketplace.product.application.service.DeleteProductService
 import com.amazun.marketplace.product.domain.model.ProductId
 import org.springframework.http.HttpStatus
 import org.springframework.web.bind.annotation.DeleteMapping
@@ -15,10 +15,10 @@ import org.springframework.web.bind.annotation.RestController
 @RestController
 @RequestMapping("/api/products")
 class DeleteProductController(
-	private val deleteProductUseCase: DeleteProductUseCase,
+	private val deleteProductService: DeleteProductService,
 ) {
 
 	@DeleteMapping("/{id}")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
-	fun delete(@PathVariable id: Long) = deleteProductUseCase.deleteById(ProductId(id))
+	fun delete(@PathVariable id: Long) = deleteProductService.deleteById(ProductId(id))
 }

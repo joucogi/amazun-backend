@@ -1,6 +1,5 @@
 package com.amazun.marketplace.product.application.service
 
-import com.amazun.marketplace.product.application.port.inbound.ListProductsUseCase
 import com.amazun.marketplace.product.application.port.outbound.ProductRepository
 import com.amazun.marketplace.product.domain.model.Product
 import org.springframework.stereotype.Service
@@ -13,7 +12,7 @@ import org.springframework.transaction.annotation.Transactional
 @Transactional(readOnly = true)
 class ListProductsService(
 	private val productRepository: ProductRepository,
-) : ListProductsUseCase {
+) {
 
-	override fun listAll(): List<Product> = productRepository.findAll()
+	fun listAll(): List<Product> = productRepository.findAll()
 }

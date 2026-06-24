@@ -1,6 +1,6 @@
 package com.amazun.marketplace.product.interfaces.web
 
-import com.amazun.marketplace.product.application.port.inbound.GetProductUseCase
+import com.amazun.marketplace.product.application.service.GetProductService
 import com.amazun.marketplace.product.domain.model.ProductId
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
@@ -13,10 +13,10 @@ import org.springframework.web.bind.annotation.RestController
 @RestController
 @RequestMapping("/api/products")
 class GetProductController(
-	private val getProductUseCase: GetProductUseCase,
+	private val getProductService: GetProductService,
 ) {
 
 	@GetMapping("/{id}")
 	fun get(@PathVariable id: Long): ProductResponse =
-		ProductResponse.from(getProductUseCase.getById(ProductId(id)))
+		ProductResponse.from(getProductService.getById(ProductId(id)))
 }

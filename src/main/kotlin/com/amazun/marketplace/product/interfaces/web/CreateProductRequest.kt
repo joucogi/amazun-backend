@@ -1,6 +1,6 @@
 package com.amazun.marketplace.product.interfaces.web
 
-import com.amazun.marketplace.product.application.port.inbound.CreateProductCommand
+import com.amazun.marketplace.product.application.service.CreateProductCommand
 import jakarta.validation.constraints.DecimalMin
 import jakarta.validation.constraints.Min
 import jakarta.validation.constraints.NotBlank

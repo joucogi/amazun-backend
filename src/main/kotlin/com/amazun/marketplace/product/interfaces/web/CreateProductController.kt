@@ -1,6 +1,6 @@
 package com.amazun.marketplace.product.interfaces.web
 
-import com.amazun.marketplace.product.application.port.inbound.CreateProductUseCase
+import com.amazun.marketplace.product.application.service.CreateProductService
 import jakarta.validation.Valid
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.PostMapping
@@ -18,7 +18,7 @@ import java.net.URI
 @RestController
 @RequestMapping("/api/products")
 class CreateProductController(
-	private val createProductUseCase: CreateProductUseCase,
+	private val createProductService: CreateProductService,
 ) {
 
 	@PostMapping
@@ -26,7 +26,7 @@ class CreateProductController(
 		@Valid @RequestBody request: CreateProductRequest,
 		uriBuilder: UriComponentsBuilder,
 	): ResponseEntity<ProductResponse> {
-		val response = ProductResponse.from(createProductUseCase.create(request.toCommand()))
+		val response = ProductResponse.from(createProductService.create(request.toCommand()))
 		val location: URI = uriBuilder
 			.path("/api/products/{id}")
 			.buildAndExpand(response.id)

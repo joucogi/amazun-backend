@@ -1,7 +1,5 @@
 package com.amazun.marketplace.product.application.service
 
-import com.amazun.marketplace.product.application.port.inbound.CreateProductCommand
-import com.amazun.marketplace.product.application.port.inbound.CreateProductUseCase
 import com.amazun.marketplace.product.application.port.outbound.ProductRepository
 import com.amazun.marketplace.product.domain.model.Money
 import com.amazun.marketplace.product.domain.model.Product
@@ -19,10 +17,10 @@ import org.springframework.transaction.annotation.Transactional
 @Service
 class CreateProductService(
 	private val productRepository: ProductRepository,
-) : CreateProductUseCase {
+) {
 
 	@Transactional
-	override fun create(command: CreateProductCommand): Product {
+	fun create(command: CreateProductCommand): Product {
 		val product = Product.create(
 			name = ProductName(command.name),
 			description = ProductDescription(command.description),
