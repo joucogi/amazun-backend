@@ -1,12 +1,17 @@
-package com.amazun.marketplace.product
+package com.amazun.marketplace.product.interfaces.web
 
+import com.amazun.marketplace.product.application.port.inbound.CreateProductCommand
 import jakarta.validation.constraints.DecimalMin
 import jakarta.validation.constraints.Min
 import jakarta.validation.constraints.NotBlank
 import jakarta.validation.constraints.Size
 import java.math.BigDecimal
-import java.time.Instant
 
+/**
+ * Web request payload. Bean Validation here gives callers fast, descriptive
+ * 400 responses at the boundary; the domain value objects remain the ultimate
+ * source of truth for the invariants.
+ */
 data class CreateProductRequest(
 	@field:NotBlank
 	@field:Size(max = 255)
@@ -21,24 +26,11 @@ data class CreateProductRequest(
 
 	@field:Min(0)
 	val stock: Int,
-)
-
-data class ProductResponse(
-	val id: Long,
-	val name: String,
-	val description: String,
-	val price: BigDecimal,
-	val stock: Int,
-	val createdAt: Instant,
 ) {
-	companion object {
-		fun from(product: Product) = ProductResponse(
-			id = requireNotNull(product.id),
-			name = product.name,
-			description = product.description,
-			price = product.price,
-			stock = product.stock,
-			createdAt = product.createdAt,
-		)
-	}
+	fun toCommand() = CreateProductCommand(
+		name = name,
+		description = description,
+		price = price,
+		stock = stock,
+	)
 }

@@ -13,6 +13,11 @@ class GlobalExceptionHandler {
 	fun handleNotFound(ex: ResourceNotFoundException): ProblemDetail =
 		ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.message ?: "Resource not found")
 
+	/** Domain invariant violations (e.g. from value objects) surface as 400s. */
+	@ExceptionHandler(IllegalArgumentException::class)
+	fun handleIllegalArgument(ex: IllegalArgumentException): ProblemDetail =
+		ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.message ?: "Invalid request")
+
 	@ExceptionHandler(MethodArgumentNotValidException::class)
 	fun handleValidation(ex: MethodArgumentNotValidException): ProblemDetail {
 		val problem = ProblemDetail.forStatus(HttpStatus.BAD_REQUEST)

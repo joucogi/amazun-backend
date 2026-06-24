@@ -1,4 +1,4 @@
-package com.amazun.marketplace.product
+package com.amazun.marketplace.product.infrastructure.persistence
 
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
@@ -9,9 +9,13 @@ import jakarta.persistence.Table
 import java.math.BigDecimal
 import java.time.Instant
 
+/**
+ * JPA persistence model. It is intentionally separate from the domain [Product]
+ * aggregate so that mapping/ORM concerns never leak into the domain.
+ */
 @Entity
 @Table(name = "products")
-class Product(
+class ProductJpaEntity(
 	@Column(nullable = false)
 	var name: String,
 
